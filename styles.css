@@ -104,10 +104,32 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.2rem 0;backdrop-fi
 
 /* PROJECTS */
 #projects{background:var(--bg2)}
+.projects-sublabel{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--text2);letter-spacing:.12em;text-transform:uppercase;margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem}
+.projects-sublabel::after{content:'';flex:1;height:1px;background:linear-gradient(to right,var(--border2),transparent)}
+.projects-sublabel--live{color:#34d399}
+.projects-sublabel--live::after{background:linear-gradient(to right,rgba(52,211,153,.35),transparent)}
+.live-projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.75rem;margin-bottom:4.25rem}
 .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem}
 .project-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:all .25s}
 .project-card:hover{border-color:rgba(79,142,247,.4);transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.project-card--live{display:flex;flex-direction:column;border-color:rgba(79,142,247,.25)}
+.project-card--live:hover{border-color:rgba(79,142,247,.55);box-shadow:0 24px 64px rgba(0,0,0,.48),0 0 0 1px rgba(79,142,247,.15)}
 .project-thumb{height:180px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.75rem}
+.project-thumb--img{display:block;height:210px;position:relative;overflow:hidden;background:var(--bg3);border-bottom:1px solid var(--border)}
+.project-thumb--img img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .45s ease}
+.project-card--live:hover .project-thumb--img img{transform:scale(1.04)}
+.project-thumb--img::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(8,11,18,.55) 0%,transparent 45%);pointer-events:none}
+.live-badge{position:absolute;top:.85rem;right:.85rem;z-index:2;display:inline-flex;align-items:center;gap:.4rem;padding:.28rem .65rem;border-radius:999px;background:rgba(8,11,18,.8);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(52,211,153,.4);font-family:'JetBrains Mono',monospace;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:#34d399}
+.live-badge-dot{width:6px;height:6px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399;animation:pulse 2s infinite}
+.project-card--live .project-body{display:flex;flex-direction:column;flex:1;padding:1.6rem}
+.project-card--live .project-title{font-size:1.2rem;margin-bottom:.25rem}
+.project-domain{font-family:'JetBrains Mono',monospace;font-size:.73rem;color:var(--neon3);opacity:.85;margin-bottom:.85rem;display:inline-block}
+.project-card--live .project-tags{margin-bottom:1.35rem}
+.project-cta-wrap{margin-top:auto;padding-top:.25rem}
+.project-cta-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;width:100%;padding:.72rem 1.1rem;border-radius:8px;background:rgba(79,142,247,.1);border:1px solid rgba(79,142,247,.32);color:var(--text);font-family:'Syne',sans-serif;font-weight:600;font-size:.86rem;transition:all .2s}
+.project-cta-btn:hover{background:var(--accent-g);border-color:transparent;color:#fff;transform:translateY(-1px)}
+.project-cta-btn svg{transition:transform .2s}
+.project-cta-btn:hover svg{transform:translate(2px,-2px)}
 .thumb-1{background:linear-gradient(135deg,#0d1a3a,#1a2d5a)}
 .thumb-2{background:linear-gradient(135deg,#150d2e,#2a1a5a)}
 .thumb-3{background:linear-gradient(135deg,#0d2a2a,#1a4a3a)}
@@ -184,6 +206,9 @@ footer span{color:var(--text2)}
 .fade-in-delay-2{transition-delay:.2s}
 
 /* RESPONSIVE */
+@media(max-width:980px){
+  .live-projects-grid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+}
 @media(max-width:900px){
   .about-grid,.featured-item{grid-template-columns:1fr}
   .featured-item .featured-visual{order:-1;height:200px}
@@ -191,6 +216,6 @@ footer span{color:var(--text2)}
 @media(max-width:680px){
   .nav-links{display:none}
   .hero-meta{gap:1rem}
-  .projects-grid{grid-template-columns:1fr}
+  .live-projects-grid,.projects-grid{grid-template-columns:1fr}
   section{padding:4rem 0}
 }
